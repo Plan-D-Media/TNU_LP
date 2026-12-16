@@ -532,6 +532,10 @@ svg {
 .hero-stage {
   position: absolute;
   inset: 0;
+  /* Decorative only (background art, live-text copy, alumni strip). These layers
+     sit at z-index 2, above .hero-section__inner (z-index 1), and would otherwise
+     swallow every click and keystroke aimed at the admissions form card. */
+  pointer-events: none;
 }
 
 /* Background visual: two students + campus, fading to white on the right */
@@ -991,6 +995,11 @@ svg {
 
 .form-feedback--success {
   color: #157347;
+}
+
+/* Interim-message contact links: keep the feedback colour, but read as links. */
+.form-feedback a {
+  text-decoration: underline;
 }
 
 .hero-form-card__footer {
@@ -3506,7 +3515,7 @@ svg {
 }
 
 /* ==========================================
-   STICKY QUICK ACTIONS, MODAL & BROCHURES PAGE
+   STICKY QUICK ACTIONS & BROCHURES PAGE
 =========================================== */
 .sticky-actions {
   position: fixed;
@@ -3545,15 +3554,6 @@ svg {
   flex-shrink: 0;
 }
 
-.sticky-action-btn--brochure {
-  background-color: #133240;
-}
-
-.sticky-action-btn--brochure:hover {
-  background-color: #0e2530;
-  padding-right: 16px;
-}
-
 .sticky-action-btn--apply {
   background-color: var(--color-primary);
 }
@@ -3565,135 +3565,6 @@ svg {
 
 .sticky-action-btn:active {
   filter: brightness(0.94);
-}
-
-/* Brochure Lead Modal */
-.brochure-modal[hidden] {
-  display: none;
-}
-
-.brochure-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 1200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.brochure-modal__backdrop {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(15, 23, 42, 0.68);
-  backdrop-filter: blur(4px);
-}
-
-.brochure-modal__dialog {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 490px;
-  background-color: #ffffff;
-  border-radius: 20px;
-  padding: 34px 32px 30px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.26);
-  border-top: 5px solid var(--color-primary);
-}
-
-.brochure-modal__close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  line-height: 1;
-  color: #4b5563;
-  background-color: #f3f4f6;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.brochure-modal__close:hover {
-  background-color: var(--color-primary);
-  color: #ffffff;
-}
-
-.brochure-modal__badge {
-  display: inline-block;
-  font-family: var(--font-heading);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--color-primary);
-  background-color: #fef2f2;
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 10px;
-}
-
-.brochure-modal__title {
-  font-family: var(--font-heading);
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1.2;
-  color: #133240;
-  margin-bottom: 10px;
-  padding-right: 28px;
-}
-
-.brochure-modal__subtitle {
-  font-size: 14px;
-  line-height: 1.55;
-  color: #4b5563;
-  margin-bottom: 22px;
-}
-
-.brochure-modal__form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.brochure-modal__field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.brochure-modal__label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #1f2937;
-}
-
-.brochure-modal__submit {
-  width: 100%;
-  height: 46px;
-  margin-top: 4px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-primary);
-  color: #ffffff;
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.brochure-modal__submit:hover {
-  background-color: var(--color-primary-hover);
-  transform: translateY(-1px);
-}
-
-.brochure-modal__submit:active {
-  transform: translateY(1px);
 }
 
 /* Dedicated Brochures Download Page */
@@ -3946,7 +3817,6 @@ svg {
     transform: none;
   }
 
-  .sticky-action-btn--brochure:hover,
   .sticky-action-btn--apply:hover {
     padding-right: 12px;
   }
@@ -3957,10 +3827,6 @@ svg {
 }
 
 @media (max-width: 640px) {
-  .brochure-modal__dialog {
-    padding: 28px 20px 24px;
-  }
-
   .brochures-grid {
     grid-template-columns: 1fr;
   }
@@ -4627,91 +4493,6 @@ svg {
   color: #c8102e;
 }
 
-/* ---- Part 3: T&C ---- */
-.sch-tnc {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  margin: 33px 25px 0;
-  padding: 33px 28px 33px 32px;
-  border-radius: 16px;
-  background-color: #fff0f0;
-  border: 1px solid #ffe4e6;
-  text-align: left;
-}
-
-.sch-tnc__lead {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex: 0 0 252px;
-  padding-right: 0;
-}
-
-.sch-tnc__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background-color: var(--color-white);
-  color: #e03c3a;
-  box-shadow: 0 4px 10px rgba(200, 16, 46, 0.1);
-}
-
-.sch-tnc__icon svg {
-  width: 20px;
-  height: 20px;
-}
-
-.sch-tnc__title {
-  font-family: var(--font-body);
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: #c8102e;
-}
-
-.sch-tnc__list {
-  list-style: none;
-  margin: 0;
-  padding-left: 26px;
-  border-left: 1px solid #fecdd3;
-  display: grid;
-  gap: 17px;
-}
-
-.sch-tnc__item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.sch-tnc__num {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  margin-top: 0;
-  border-radius: 50%;
-  background-color: var(--color-white);
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 700;
-  color: #e03c3a;
-}
-
-.sch-tnc__text {
-  max-width: 830px;
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.55;
-  color: #334155;
-}
 
 /* ============ Scholarships: tablet + mobile (mobile layout) ============ */
 @media (max-width: 1024px) {
@@ -5065,65 +4846,6 @@ svg {
     color: #475569;
   }
 
-  /* Part 3 */
-  .sch-tnc {
-    flex-direction: column;
-    align-items: stretch;
-    margin: 20px 16px 0;
-    padding: 20px 17px 31px;
-    border-color: rgba(254, 205, 211, 0.8);
-  }
-
-  .sch-tnc__lead {
-    flex: 0 0 auto;
-    padding-right: 0;
-    padding-bottom: 14px;
-    border-bottom: 1px solid rgba(254, 205, 211, 0.8);
-    gap: 10px;
-  }
-
-  .sch-tnc__icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-  }
-
-  .sch-tnc__icon svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .sch-tnc__title {
-    font-size: 15px;
-    color: #e03c3a;
-  }
-
-  .sch-tnc__br {
-    display: none;
-  }
-
-  .sch-tnc__list {
-    margin-top: 12px;
-    padding-left: 0;
-    border-left: 0;
-    gap: 20px;
-  }
-
-  .sch-tnc__item {
-    gap: 11px;
-  }
-
-  .sch-tnc__num {
-    width: 20px;
-    height: 20px;
-    font-size: 11px;
-  }
-
-  .sch-tnc__text {
-    max-width: none;
-    font-size: 11.5px;
-    line-height: 1.96;
-  }
 }
 
 @media (max-width: 640px) {
@@ -5131,4 +4853,118 @@ svg {
   display: flow-root;
     max-width: none;
   }
+}
+
+/* ==========================================================================
+   Thank-You Page (thank-you.html) — scoped with the .ty- prefix
+   ========================================================================== */
+.ty-section {
+  background-color: #f8f8f7;
+  padding-block: clamp(48px, 7vw, 96px);
+}
+
+.ty-inner {
+  max-width: 720px;
+  text-align: center;
+}
+
+.ty-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(56px, 8vw, 72px);
+  height: clamp(56px, 8vw, 72px);
+  margin-bottom: clamp(18px, 2.5vw, 26px);
+  border-radius: 50%;
+  background-color: #fff0f0;
+  color: var(--color-primary);
+  box-shadow: 0 10px 26px rgba(201, 42, 42, 0.14);
+}
+
+.ty-badge svg {
+  width: 45%;
+  height: 45%;
+}
+
+.ty-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 4.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--color-primary);
+}
+
+.ty-lead {
+  margin-top: clamp(12px, 1.8vw, 18px);
+  margin-inline: auto;
+  max-width: 560px;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 2.4vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.ty-contact {
+  margin-top: clamp(26px, 4vw, 38px);
+  padding: clamp(20px, 3.4vw, 28px) clamp(16px, 3vw, 32px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+}
+
+.ty-contact__label {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #444a54;
+}
+
+.ty-contact__row {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 2.4vw, 1.05rem);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.ty-contact__row a {
+  color: var(--color-primary);
+}
+
+.ty-contact__row a:hover {
+  text-decoration: underline;
+}
+
+.ty-contact__sep {
+  color: var(--color-border);
+}
+
+.ty-home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: clamp(26px, 4vw, 38px);
+  padding: 13px clamp(24px, 4vw, 38px);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 24px rgba(201, 42, 42, 0.22);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ty-home-btn:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: 0 12px 28px rgba(201, 42, 42, 0.28);
 }

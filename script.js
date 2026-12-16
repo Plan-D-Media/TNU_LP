@@ -726,11 +726,29 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             lastAdmissionSubmitAt = now;
-            feedbackEl.textContent = "Thank you! Your application inquiry has been recorded.";
+
+            // Meritto integration goes here: on confirmed success, redirect to thank-you.html
+            // Until then the form stores nothing, so it must not claim the application was
+            // received, fire a conversion, or clear what the visitor typed.
+            const contactLink = (href, label) => {
+                const strong = document.createElement("strong");
+                const link = document.createElement("a");
+                link.href = href;
+                link.textContent = label;
+                strong.appendChild(link);
+                return strong;
+            };
+
+            feedbackEl.replaceChildren(
+                document.createTextNode("Online applications will open shortly. To apply now, please call "),
+                contactLink("tel:7044446888", "704444 6888"),
+                document.createTextNode(" / "),
+                contactLink("tel:7044446999", "704444 6999"),
+                document.createTextNode(" or email "),
+                contactLink("mailto:admission@tnu.in", "admission@tnu.in"),
+                document.createTextNode(".")
+            );
             feedbackEl.classList.add("form-feedback--success");
-            form.reset();
-            populateSelect(programSelect, "SELECT PROGRAM *", []);
-            populateSelect(streamSelect, "SELECT STREAMS *", []);
         });
     }
 
@@ -1532,150 +1550,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Sticky Quick Actions: Apply Now & Brochure Modal
+    // Sticky Quick Actions: Apply Now
     const stickyApplyBtn = document.getElementById("stickyApplyBtn");
-    const stickyBrochureBtn = document.getElementById("stickyBrochureBtn");
-    const brochureModal = document.getElementById("brochureModal");
-    const brochureModalClose = document.getElementById("brochureModalClose");
-    const brochureForm = document.getElementById("brochureForm");
-    const brochureName = document.getElementById("brochureName");
-    const brochurePhone = document.getElementById("brochurePhone");
-    const brochureEmail = document.getElementById("brochureEmail");
-    const brochureFeedback = document.getElementById("brochureFeedback");
-
     if (stickyApplyBtn) {
         stickyApplyBtn.addEventListener("click", scrollToAdmissionForm);
-    }
-
-    if (brochureModal && stickyBrochureBtn && brochureForm) {
-        let lastFocusedTrigger = null;
-
-        const getModalFocusable = () => {
-            return Array.from(
-                brochureModal.querySelectorAll(
-                    "a[href], button:not([disabled]), input:not([type='hidden']):not([disabled]):not([tabindex='-1']), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])"
-                )
-            ).filter((el) => el.offsetParent !== null);
-        };
-
-        const openBrochureModal = (triggerEl) => {
-            lastFocusedTrigger = triggerEl || document.activeElement;
-            brochureModal.hidden = false;
-            document.body.style.overflow = "hidden";
-            if (brochureFeedback) {
-                brochureFeedback.textContent = "";
-                brochureFeedback.className = "form-feedback";
-            }
-            if (brochureName) brochureName.focus();
-        };
-
-        const closeBrochureModal = () => {
-            brochureModal.hidden = true;
-            document.body.style.overflow = "";
-            if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
-                lastFocusedTrigger.focus();
-            }
-            lastFocusedTrigger = null;
-        };
-
-        stickyBrochureBtn.addEventListener("click", () => openBrochureModal(stickyBrochureBtn));
-
-        document.querySelectorAll("[data-open-brochure-modal='true']").forEach((trigger) => {
-            trigger.addEventListener("click", (e) => {
-                e.preventDefault();
-                openBrochureModal(trigger);
-            });
-        });
-
-        if (brochureModalClose) {
-            brochureModalClose.addEventListener("click", closeBrochureModal);
-        }
-
-        brochureModal.querySelectorAll("[data-close-modal='true']").forEach((el) => {
-            el.addEventListener("click", closeBrochureModal);
-        });
-
-        document.addEventListener("keydown", (e) => {
-            if (brochureModal.hidden) return;
-            if (e.key === "Escape") {
-                closeBrochureModal();
-                return;
-            }
-            if (e.key === "Tab") {
-                const focusables = getModalFocusable();
-                if (!focusables.length) return;
-                const first = focusables[0];
-                const last = focusables[focusables.length - 1];
-                if (e.shiftKey && document.activeElement === first) {
-                    e.preventDefault();
-                    last.focus();
-                } else if (!e.shiftKey && document.activeElement === last) {
-                    e.preventDefault();
-                    first.focus();
-                }
-            }
-        });
-
-        attachPhoneMask(brochurePhone);
-
-        [brochureName, brochurePhone, brochureEmail].forEach((field) => {
-            if (!field) return;
-            field.addEventListener("input", () => field.classList.remove("is-invalid"));
-        });
-
-        let lastBrochureSubmitAt = 0;
-
-        brochureForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            if (brochureFeedback) {
-                brochureFeedback.textContent = "";
-                brochureFeedback.className = "form-feedback";
-            }
-
-            const honeypot = document.getElementById("brochureWebsite");
-            if (honeypot && honeypot.value.trim() !== "") {
-                brochureForm.reset();
-                closeBrochureModal();
-                return;
-            }
-
-            const now = Date.now();
-            if (now - lastBrochureSubmitAt < 2000) {
-                if (brochureFeedback) {
-                    brochureFeedback.textContent = "Please wait a moment before submitting again.";
-                    brochureFeedback.classList.add("form-feedback--error");
-                }
-                return;
-            }
-
-            let firstInvalid = null;
-            if (!brochureName || !isValidName(brochureName.value)) {
-                brochureName && brochureName.classList.add("is-invalid");
-                firstInvalid = firstInvalid || brochureName;
-            }
-            if (!brochurePhone || !isValidPhone(brochurePhone.value)) {
-                brochurePhone && brochurePhone.classList.add("is-invalid");
-                firstInvalid = firstInvalid || brochurePhone;
-            }
-            if (!brochureEmail || !isValidEmail(brochureEmail.value)) {
-                brochureEmail && brochureEmail.classList.add("is-invalid");
-                firstInvalid = firstInvalid || brochureEmail;
-            }
-
-            if (firstInvalid) {
-                if (brochureFeedback) {
-                    brochureFeedback.textContent = "Please enter your full name, 10-digit phone number, and valid email address.";
-                    brochureFeedback.classList.add("form-feedback--error");
-                }
-                firstInvalid.focus();
-                return;
-            }
-
-            lastBrochureSubmitAt = now;
-            brochureForm.reset();
-            closeBrochureModal();
-            window.location.href = "brochures.html";
-        });
     }
 
     // Dedicated Brochures Page Renderer (brochures.html)
