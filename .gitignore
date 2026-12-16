@@ -1,0 +1,34 @@
+# Verification screenshots (overlays, side-by-sides, width shots)
+screenshots/
+
+# Design references (never loaded by the page)
+assets/heroSection/Desktop/DesktopReference.svg
+assets/heroSection/mobile_version/MobileHeroReference.svg
+assets/heroSection/Desktop/scholarship-section/reference-image-scholarship-desktop.svg
+assets/heroSection/mobile_version/Scholarship-Section/Reference-mobile-scholarship-section.svg
+
+# Unused design comps
+assets/Section.svg
+assets/Placement hero.svg
+assets/Practical learning and Research Facilities/ResearchFacilitiesSection.svg
+
+# Replaced originals (page uses the -fixed copies)
+assets/heroSection/mobile_version/Scholarship-Section/Student-Credit-Card-mobile.svg
+assets/heroSection/mobile_version/Scholarship-Section/Student-Credit-Card-mobile.webp
+
+# Raw student-card exports (page uses assets/heroSection/mobile_version/student/clean/)
+assets/heroSection/mobile_version/student/Frame 3??.svg
+
+# Tooling (preventive; none tracked today)
+node_modules/
+package-lock.json
+.cache/
+tmp/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.log
+
+# Claude Code project settings
+.claude/
