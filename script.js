@@ -1,171 +1,6 @@
-// Official TNU Discipline -> Program -> Stream mapping (from tnu.in/programmes/)
-const ACADEMIC_DATA = {
-    agriculture: {
-        UG: [
-            "Diploma in Agriculture",
-            "B.Sc.(Hons.) in Agribusiness Management",
-            "B.Voc. Agriculture",
-            "B.Sc. (Hons.) Agriculture"
-        ],
-        PG: [
-            "M.Sc. Agriculture in Genetics and Plant Breeding",
-            "M.Sc. Agriculture in Horticulture",
-            "M.Sc. Agriculture in Soil Science",
-            "M.Sc. Agriculture in Agronomy"
-        ],
-        "Ph.D": [
-            "Ph.D. in Genetics and Plant Breeding",
-            "Ph.D. in Agronomy"
-        ]
-    },
-    bioscience: {
-        UG: [
-            "B.Sc. (Hons.) / (Hons. with Research) in Microbiology",
-            "B.Sc (Hons.) / (Hons. with Research) in Biotechnology"
-        ],
-        PG: [
-            "M.Sc. in Microbiology",
-            "M.Sc. in Biotechnology"
-        ]
-    },
-    "diploma-bvoc": {
-        UG: [
-            "Diploma in Mechanical Engineering",
-            "Diploma in Electrical Engineering",
-            "Diploma / Adv. Diploma / Bachelor of Vocational in Electronics",
-            "Diploma / Adv. Diploma / Bachelor in Vocational of Hospitality Management",
-            "Diploma / Adv. Diploma / Bachelor of Vocational in Healthcare",
-            "Diploma / Adv. Diploma / Bachelor of Vocational in Automobile Servicing Technology"
-        ]
-    },
-    "fisheries-science": {
-        UG: ["Bachelor of Fisheries Science"],
-        "Ph.D": ["Ph.D. in Aquaculture"]
-    },
-    "health-science": {
-        UG: [
-            "Bachelor of Nutrition and Dietetics (Hons.)",
-            "Bachelor of Nutrition and Dietetics (Hons.) – LATERAL",
-            "B.Sc. in Rehabilitation Education in Neurodevelpmental Disorder",
-            "B.Sc. in Critical Care Technology",
-            "Bachelor in Anesthesia and Operation Theatre Technology",
-            "Bachelor of Psychology",
-            "Bachelor in Hospital Management",
-            "Bachelor of Medical Laboratory Technology (B.M.L.T)",
-            "Bachelor of Physiotherapy",
-            "Bachelor of Optometry",
-            "Bachelor of Medical Radiology and Imaging Technology (BMRIT)"
-        ],
-        Lateral: [
-            "B.Sc. in Critical Care Technology – LATERAL",
-            "Bachelor of Anesthesia and Operation Theatre Technology – LATERAL",
-            "Bachelor of Medical Laboratory Technology (B.M.L.T)– LATERAL",
-            "Bachelor of Physiotherapy – LATERAL",
-            "Bachelor of Optometry – LATERAL",
-            "Bachelor of Medical Radiology and Imaging Technology (BMRIT) – LATERAL"
-        ],
-        PG: [
-            "Master of Physiotherapy",
-            "M.Sc. in Applied Psychology",
-            "Masters in Hospital Management"
-        ],
-        "Ph.D": ["Ph.D In Applied Psychology"]
-    },
-    "humanities-management": {
-        UG: [
-            "Bachelor of Arts (B.A) (Government Job & Competitive Examinations)",
-            "Bachelor of Design (B.Des) with Specialization in Fashion Design",
-            "BA in Media and Mass Communication",
-            "Bachelor of Design (B. Des) with spln. in Graphic design, Animation and VFX with AI",
-            "BBA (Hons.)",
-            "B.Com (Hons.) with Specialization in Banking and Capital Market",
-            "BBA (Hons.) with Specialization in Fintech",
-            "BBA (Hons.) with Specialization in Marketing Management",
-            "BBA (Hons.) with Specialization in Digital Marketing",
-            "BBA (Hons.) with Specialization in Logistics & Supply Chain Management"
-        ],
-        PG: [
-            "MBA in HR",
-            "MBA in Marketing",
-            "MBA in Fintech",
-        ]
-    },
-    "legal-studies": {
-        UG: [
-            "BBA LLB (Hons.)",
-            "BA LLB (Hons.)"
-        ],
-        PG: [
-            "Master of Law (LLM)"
-        ]
-    },
-    "maritime-studies": {
-        UG: [
-            "Diploma in Nautical Science",
-            "Post Graduate Diploma in Marine Engineering",
-            "B.Tech Marine Engineering",
-            "B.Sc. Nautical Science"
-        ],
-        Lateral: ["B.Tech Marine Engineering–LATERAL"]
-    },
-    nursing: {
-        UG: [
-            "General Nursing Midwifery",
-            "B.Sc. Nursing"
-        ]
-    },
-    pharmacy: {
-        UG: [
-            "Diploma of Pharmacy",
-            "Bachelor of Pharmacy"
-        ],
-        Lateral: ["Bachelor of Pharmacy – LATERAL"],
-        PG: [
-            "M. Pharm in Pharmacognosy",
-            "M. Pharm in Industrial Pharmacy",
-            "M. Pharm in Pharmaceutical Analysis",
-            "Master of Pharmacy in Pharmacology",
-            "Master of Pharmacy in Pharmaceutics"
-        ],
-        "Ph.D": ["Ph.D in Pharmacy"]
-    },
-    "hospitality-culinary": {
-        UG: [
-            "B.Sc. in Hospitality & Hotel Administration",
-            "B.Sc. in Hotel Administration & Culinary Art"
-        ],
-        PG: [
-            "MBA in Hospitality Management",
-        ]
-    },
-    technology: {
-        UG: [
-            "Bachelor of Computer Application",
-            "B.Tech in CSE with specialization in Artificial Intelligence and Robotics",
-            "B.Tech in CSE with Specialization in Artificial Intelligence and Cyber Security",
-            "B.Tech in CSE with Specialization in Artificial Intelligence and Data Science",
-            "B.Tech in CSE with Specialization in Artificial Intelligence and Machine Learning"
-        ],
-        Lateral: [
-            "B.Tech in CSE with Specialization in Artificial Intelligence and Robotics – LATERAL",
-            "B.Tech in CSE with Specialization in Artificial Intelligence and Cyber Security – LATERAL",
-            "B.Tech in CSE with Specialization in Artificial Intelligence and Data Science – LATERAL",
-            "B.Tech in CSE with Specialization in Artificial Intelligence & Machine Learning (AI & ML) – LATERAL"
-        ],
-        PG: [
-            "M.Tech in Artificial Intelligence & Machine Learning (AIML)",
-            "Master of Computer Application"
-        ],
-        "Ph.D": ["Ph.D In Robotics And Automation"],
-        Diploma: [
-            "Diploma in Artificial Intelligence & Machine Learning (AIML)",
-
-        ]
-    }
-};
-
 // Programme Finder data (matches tnu.in/programmes/ as of Dec 2026).
-// The admission form keeps using ACADEMIC_DATA; the finder reads FINDER_DATA.
+// The finder reads FINDER_DATA. The admission form that used its own dataset is
+// now the university's Meritto widget, so only FINDER_DATA remains.
 const FINDER_DISCIPLINE_LABELS = {
     "agriculture": "Agriculture",
     "diploma-bvoc": "Diploma / Advanced Diploma / B.voc",
@@ -331,14 +166,6 @@ const FINDER_DATA = {
         "Ph.D": ["Ph.D In Robotics And Automation"],
         "Diploma": ["Diploma in Artificial Intelligence & Machine Learning (AI&ML)"]
     }
-};
-
-// Renamed streams → the old name the admission form still uses (for pre-fill only)
-const FINDER_TO_FORM_NAME = {
-    "Master of Laws (LLM)": "Master of Law (LLM)",
-    "M.Tech in Artificial Intelligence and Machine Learning (AIML)": "M.Tech in Artificial Intelligence & Machine Learning (AIML)",
-    "Master of Computer Applications (MCA)": "Master of Computer Application",
-    "Diploma in Artificial Intelligence & Machine Learning (AI&ML)": "Diploma in Artificial Intelligence & Machine Learning (AIML)"
 };
 
 // Authentic Student & Alumni Testimonials from tnu.in/research/testimonials/
@@ -572,37 +399,14 @@ const BROCHURES_DATA = [
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("admissionForm");
-    const disciplineSelect = document.getElementById("selectDiscipline");
-    const programSelect = document.getElementById("selectProgram");
-    const streamSelect = document.getElementById("selectStream");
-    const mobileInput = document.getElementById("studentMobile");
-    const feedbackEl = document.getElementById("admissionFeedback");
-
-    const isValidEmail = (val) => {
-        const trimmed = val.trim();
-        return trimmed.length <= 150 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
-    };
-    const isValidPhone = (val) => /^[0-9]{10}$/.test(val.trim());
-    const isValidName = (val) => {
-        const trimmed = val.trim();
-        return trimmed.length >= 2 && trimmed.length <= 100;
-    };
-
-    const attachPhoneMask = (inputEl) => {
-        if (!inputEl) return;
-        inputEl.addEventListener("input", () => {
-            inputEl.value = inputEl.value.replace(/\D/g, "").slice(0, 10);
-        });
-    };
-
+    // The admission form card now hosts the university's Meritto (NoPaperForms)
+    // widget. Meritto owns the fields, validation and submission, so there is
+    // nothing here to pre-fill or focus: navigation only scrolls to the card.
     const scrollToAdmissionForm = () => {
-        const target = document.getElementById("admissionsFormSection") || form;
+        const target = document.getElementById("admissionsFormSection");
         if (target) {
             target.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-        const nameInput = document.getElementById("studentName");
-        if (nameInput) nameInput.focus();
     };
 
     const populateSelect = (selectEl, placeholder, options = [], disablePlaceholder = true) => {
@@ -622,135 +426,6 @@ document.addEventListener("DOMContentLoaded", () => {
             selectEl.appendChild(opt);
         });
     };
-
-    const applyAcademicSelectionToForm = (disciplineVal, programVal, streamVal) => {
-        if (!disciplineSelect || !programSelect || !streamSelect) return;
-
-        [disciplineSelect, programSelect, streamSelect].forEach((field) => {
-            field.classList.remove("is-invalid");
-        });
-
-        if (!disciplineVal || !ACADEMIC_DATA[disciplineVal]) {
-            disciplineSelect.value = "";
-            populateSelect(programSelect, "SELECT PROGRAM *", []);
-            populateSelect(streamSelect, "SELECT STREAMS *", []);
-            return;
-        }
-
-        disciplineSelect.value = disciplineVal;
-        const programs = ACADEMIC_DATA[disciplineVal] || {};
-        populateSelect(programSelect, "SELECT PROGRAM *", Object.keys(programs));
-
-        if (programVal && programs[programVal]) {
-            programSelect.value = programVal;
-            const streams = programs[programVal] || [];
-            populateSelect(streamSelect, "SELECT STREAMS *", streams);
-            if (streamVal && streams.includes(streamVal)) {
-                streamSelect.value = streamVal;
-            }
-        } else {
-            populateSelect(streamSelect, "SELECT STREAMS *", []);
-        }
-    };
-
-    if (form && disciplineSelect && programSelect && streamSelect) {
-        disciplineSelect.addEventListener("change", () => {
-            const programs = ACADEMIC_DATA[disciplineSelect.value] || {};
-            populateSelect(programSelect, "SELECT PROGRAM *", Object.keys(programs));
-            populateSelect(streamSelect, "SELECT STREAMS *", []);
-        });
-
-        programSelect.addEventListener("change", () => {
-            const discipline = ACADEMIC_DATA[disciplineSelect.value] || {};
-            const streams = discipline[programSelect.value] || [];
-            populateSelect(streamSelect, "SELECT STREAMS *", streams);
-        });
-
-        attachPhoneMask(mobileInput);
-
-        form.querySelectorAll(".form-control").forEach((field) => {
-            field.addEventListener("input", () => field.classList.remove("is-invalid"));
-            field.addEventListener("change", () => field.classList.remove("is-invalid"));
-        });
-
-        let lastAdmissionSubmitAt = 0;
-
-        form.addEventListener("submit", (e) => {
-            e.preventDefault();
-            feedbackEl.textContent = "";
-            feedbackEl.className = "form-feedback";
-
-            const honeypot = document.getElementById("admissionWebsite");
-            if (honeypot && honeypot.value.trim() !== "") {
-                form.reset();
-                return;
-            }
-
-            const now = Date.now();
-            if (now - lastAdmissionSubmitAt < 2000) {
-                feedbackEl.textContent = "Please wait a moment before submitting again.";
-                feedbackEl.classList.add("form-feedback--error");
-                return;
-            }
-
-            const requiredFields = Array.from(form.querySelectorAll("[required]"));
-            let firstInvalid = null;
-
-            requiredFields.forEach((field) => {
-                let valid = true;
-                if (field.type === "checkbox") {
-                    valid = field.checked;
-                } else if (field.type === "email") {
-                    valid = isValidEmail(field.value);
-                } else if (field.id === "studentMobile") {
-                    valid = isValidPhone(field.value);
-                } else if (field.id === "studentName") {
-                    valid = isValidName(field.value);
-                } else {
-                    valid = field.value.trim() !== "";
-                }
-
-                if (!valid) {
-                    field.classList.add("is-invalid");
-                    if (!firstInvalid) firstInvalid = field;
-                } else {
-                    field.classList.remove("is-invalid");
-                }
-            });
-
-            if (firstInvalid) {
-                feedbackEl.textContent = "Please complete all required fields accurately.";
-                feedbackEl.classList.add("form-feedback--error");
-                firstInvalid.focus();
-                return;
-            }
-
-            lastAdmissionSubmitAt = now;
-
-            // Meritto integration goes here: on confirmed success, redirect to thank-you.html
-            // Until then the form stores nothing, so it must not claim the application was
-            // received, fire a conversion, or clear what the visitor typed.
-            const contactLink = (href, label) => {
-                const strong = document.createElement("strong");
-                const link = document.createElement("a");
-                link.href = href;
-                link.textContent = label;
-                strong.appendChild(link);
-                return strong;
-            };
-
-            feedbackEl.replaceChildren(
-                document.createTextNode("Online applications will open shortly. To apply now, please call "),
-                contactLink("tel:7044446888", "704444 6888"),
-                document.createTextNode(" / "),
-                contactLink("tel:7044446999", "704444 6999"),
-                document.createTextNode(" or email "),
-                contactLink("mailto:admission@tnu.in", "admission@tnu.in"),
-                document.createTextNode(".")
-            );
-            feedbackEl.classList.add("form-feedback--success");
-        });
-    }
 
     // Clone marquee track children once for seamless infinite slide loops
     const cloneMarqueeTrack = (trackId) => {
@@ -963,7 +638,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const statusNote = document.createElement("p");
                 statusNote.className = "finder-result-card__status";
-                statusNote.textContent = "Admission form pre-filled above with your selected Discipline, Programme & Stream.";
+                statusNote.textContent = "Apply Now takes you to the TNU admissions form at the top of this page.";
 
                 info.appendChild(meta);
                 info.appendChild(title);
@@ -976,10 +651,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 applyBtn.type = "button";
                 applyBtn.className = "finder-action-btn finder-action-btn--primary";
                 applyBtn.textContent = "Apply Now";
-                applyBtn.addEventListener("click", () => {
-                    syncAdmissionFormFromFinder();
-                    scrollToAdmissionForm();
-                });
+                applyBtn.addEventListener("click", scrollToAdmissionForm);
 
                 const changeBtn = document.createElement("button");
                 changeBtn.type = "button";
@@ -1025,39 +697,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    const syncAdmissionFormFromFinder = () => {
-        const discVal = finderDiscipline ? finderDiscipline.value : "";
-        let progVal = finderProgram ? finderProgram.value : "";
-        let streamVal = finderStream ? finderStream.value : "";
-
-        // The form still uses ACADEMIC_DATA: translate renamed streams back to the
-        // form's names, and pre-fill programme/stream only when that exact
-        // programme/stream exists there. Never inject options the form lacks.
-        const formPrograms = ACADEMIC_DATA[discVal] || {};
-        if (progVal && !formPrograms[progVal]) {
-            progVal = "";
-            streamVal = "";
-        }
-        if (streamVal) {
-            const formStream = FINDER_TO_FORM_NAME[streamVal] || streamVal;
-            const formStreams = formPrograms[progVal] || [];
-            if (formStreams.includes(formStream)) {
-                streamVal = formStream;
-            } else {
-                progVal = "";
-                streamVal = "";
-            }
-        }
-
-        applyAcademicSelectionToForm(discVal, progVal, streamVal);
-    };
-
     const resetProgrammeFinder = () => {
         if (!finderDiscipline || !finderProgram || !finderStream) return;
         finderDiscipline.value = "";
         populateSelect(finderProgram, "Select Programmes", [], false);
         populateSelect(finderStream, "Select Streams", [], false);
-        syncAdmissionFormFromFinder();
         goToFinderStep("discipline", true);
     };
 
@@ -1067,7 +711,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const programs = FINDER_DATA[discVal] || {};
             populateSelect(finderProgram, "Select Programmes", Object.keys(programs), false);
             populateSelect(finderStream, "Select Streams", [], false);
-            syncAdmissionFormFromFinder();
 
             if (discVal) {
                 goToFinderStep("program", true);
@@ -1081,7 +724,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const progVal = finderProgram.value;
             const streams = (FINDER_DATA[discVal] && FINDER_DATA[discVal][progVal]) || [];
             populateSelect(finderStream, "Select Streams", streams, false);
-            syncAdmissionFormFromFinder();
 
             if (progVal) {
                 goToFinderStep("stream", true);
@@ -1091,7 +733,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         finderStream.addEventListener("change", () => {
-            syncAdmissionFormFromFinder();
             goToFinderStep("stream");
         });
     }
@@ -1172,7 +813,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         finderProgram.value = entry.progKey;
                         populateSelect(finderStream, "Select Streams", programs[entry.progKey] || [], false);
                         finderStream.value = entry.streamName;
-                        syncAdmissionFormFromFinder();
                         switchFinderTab("course");
                         goToFinderStep("stream");
                     }

@@ -770,6 +770,12 @@ svg {
 /* Floating Admissions Form Card */
 .hero-form-card {
   width: clamp(390px, 31vw, 476px);
+  /* The Meritto widget is a fixed 400px tall, which makes this card ~82px taller
+     than the form it replaced. Centred, its bottom edge landed on the alumni
+     strip's badge row at 1920 and drew a line across it. Top-aligning keeps that
+     edge clear of the badges; below 1700px the card already sits at the top
+     because it fills the hero. */
+  align-self: flex-start;
   background-color: var(--color-white);
   border-radius: var(--radius-md);
   border: 1px solid #ececec;
@@ -801,18 +807,11 @@ svg {
   color: #444a54;
 }
 
-.admission-form__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 10px;
-}
-
-.form-field {
-  position: relative;
-}
-
-.form-field--full {
-  grid-column: 1 / -1;
+/* Meritto widget: the injected iframe is inline by default, which adds ~7px of
+   line-box descender space below it. This changes only that stray whitespace,
+   never the widget's own 400px height. */
+.npf_wgts iframe {
+  display: block;
 }
 
 .form-control {
@@ -844,180 +843,6 @@ svg {
 .form-control:focus-visible {
   outline: 3px solid #1d4ed8;
   outline-offset: 2px;
-}
-
-.form-control.is-invalid {
-  border-color: #c82333;
-  background-color: #fff6f6;
-}
-
-/* Mobile Number Prefix Group */
-.phone-group {
-  display: grid;
-  grid-template-columns: 50px 1fr;
-  gap: 8px;
-}
-
-.phone-code {
-  height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #f4f5f7;
-  border: 1px solid #d5d8dc;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #444a54;
-}
-
-/* Custom Select Chevron */
-.select-wrap::after {
-  content: "";
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  border-right: 1.6px solid #444a54;
-  border-bottom: 1.6px solid #444a54;
-  transform: translateY(-65%) rotate(45deg);
-  pointer-events: none;
-}
-
-.form-select {
-  appearance: none;
-  -webkit-appearance: none;
-  padding-right: 28px;
-  cursor: pointer;
-}
-
-.form-select:invalid {
-  color: #59606b;
-}
-
-.form-select option {
-  color: var(--color-text);
-}
-
-/* Consent Checkbox */
-.form-consent {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: 14px;
-  cursor: pointer;
-  user-select: none;
-}
-
-.form-consent input {
-  position: absolute;
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.form-consent__box {
-  width: 16px;
-  height: 16px;
-  margin-top: 1px;
-  border-radius: 3px;
-  border: 1.5px solid #c5c9d0;
-  background-color: var(--color-white);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.form-consent__box svg {
-  width: 10px;
-  height: 10px;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-
-.form-consent input:checked+.form-consent__box {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-}
-
-.form-consent input:checked+.form-consent__box svg {
-  opacity: 1;
-}
-
-.form-consent input:focus-visible+.form-consent__box {
-  box-shadow: 0 0 0 3px rgba(224, 60, 58, 0.2);
-}
-
-.form-consent__text {
-  font-size: 0.69rem;
-  line-height: 1.38;
-  color: #6b7280;
-}
-
-/* Submit CTA */
-.btn-apply {
-  width: 100%;
-  height: 41px;
-  margin-top: 16px;
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  font-family: var(--font-heading);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  border-radius: var(--radius-sm);
-  transition: background-color 0.2s ease, transform 0.15s ease;
-}
-
-.btn-apply:hover {
-  background-color: var(--color-primary-hover);
-}
-
-.btn-apply:active {
-  transform: translateY(1px);
-}
-
-.form-feedback {
-  margin-top: 10px;
-  font-size: 0.78rem;
-  font-weight: 500;
-  text-align: center;
-  min-height: 18px;
-}
-
-.form-feedback--error {
-  color: #c82333;
-}
-
-.form-feedback--success {
-  color: #157347;
-}
-
-/* Interim-message contact links: keep the feedback colour, but read as links. */
-.form-feedback a {
-  text-decoration: underline;
-}
-
-.hero-form-card__footer {
-  margin-top: 14px;
-  text-align: center;
-  font-family: var(--font-heading);
-  font-size: 0.96rem;
-  font-weight: 600;
-  color: #444a54;
-}
-
-.hero-form-card__footer .login-link {
-  color: var(--color-primary);
-  font-weight: 700;
-}
-
-.hero-form-card__footer .login-link:hover {
-  text-decoration: underline;
 }
 
 /* Hero Responsive Breakpoints */
@@ -1207,15 +1032,9 @@ svg {
     max-width: 560px;
   }
 
-  .form-control,
-  .phone-code {
+  .form-control {
     height: 44px;
     font-size: 16px;
-  }
-
-  .btn-apply {
-    min-height: 44px;
-    height: 44px;
   }
 }
 
@@ -1232,11 +1051,6 @@ svg {
 
   .hero-section__inner {
     padding-block: 16px 28px;
-  }
-
-  .admission-form__grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
   }
 
   .hero-form-card {
