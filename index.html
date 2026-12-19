@@ -57,7 +57,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261219" />
+    <link rel="stylesheet" href="style.css?v=20261219b" />
 </head>
 
 <body>
@@ -325,8 +325,11 @@
                     </div>
 
                     <!-- Meritto (NoPaperForms) admission widget. The university's CRM owns the
-                         fields, validation and submission; do not alter data-w or the loader. -->
-                    <div class="npf_wgts" data-height="400px" data-w="c110166c4b29e59bf3e2cdac7bab92f6"></div>
+                         fields, validation and submission; do not alter data-w or the loader.
+                         data-height only seeds the iframe's height attribute; the real sizing
+                         (470px, 450px on tablet) lives in .npf_wgts iframe in style.css, which
+                         is the only place that can vary it by viewport. Keep the two in step. -->
+                    <div class="npf_wgts" data-height="470px" data-w="c110166c4b29e59bf3e2cdac7bab92f6"></div>
                 </div>
             </div>
         </section>
@@ -1782,7 +1785,7 @@
         </button>
     </div>
 
-    <script src="script.js?v=20261219"></script>
+    <script src="script.js?v=20261219b"></script>
 
     <!-- Meritto (NoPaperForms) widget loader, exactly as supplied by the university -->
     <script

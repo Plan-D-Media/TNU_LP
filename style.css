@@ -770,11 +770,14 @@ svg {
 /* Floating Admissions Form Card */
 .hero-form-card {
   width: clamp(390px, 31vw, 476px);
-  /* The Meritto widget is a fixed 400px tall, which makes this card ~82px taller
-     than the form it replaced. Centred, its bottom edge landed on the alumni
-     strip's badge row at 1920 and drew a line across it. Top-aligning keeps that
-     edge clear of the badges; below 1700px the card already sits at the top
-     because it fills the hero. */
+  /* The Meritto widget is 470px tall (see .npf_wgts iframe), which makes this
+     card ~152px taller than the form it replaced. Centred, its bottom edge
+     landed on the alumni strip's badge row at 1920 and drew a line across it.
+     Top-aligning keeps that edge clear of the badges; below 1700px the card
+     already sits at the top because it fills the hero. At 1920 the card now
+     ends at 806px against a strip that starts at x=52 and ends at x=1518,
+     while the card starts at x=1294 — the strip's photographs stop well short
+     of that, and the hero grows by 11px to hold the card. */
   align-self: flex-start;
   background-color: var(--color-white);
   border-radius: var(--radius-md);
@@ -807,11 +810,36 @@ svg {
   color: #444a54;
 }
 
-/* Meritto widget: the injected iframe is inline by default, which adds ~7px of
-   line-box descender space below it. This changes only that stray whitespace,
-   never the widget's own 400px height. */
+/* Meritto widget sizing.
+   The loader injects a bare <iframe width="100%" height="<data-height>">, which
+   is inline by default (~7px of line-box descender space below it) and has no
+   CSS of its own. Its height has to be set here rather than through data-height,
+   because the widget's own document is not one fixed height: measured on the
+   live widget it is 452px tall (SUBMIT ends at 447) at every frame width below
+   452px, and 432px (SUBMIT ends at 427) at 452px and above, where its consent
+   line stops wrapping to two lines. 470px clears the taller case with ~18px to
+   spare for the validation messages that appear under the fields on a failed
+   submit. The old 400px cut the form off below the consent checkbox, so SUBMIT
+   was only reachable by scrolling inside the frame. */
+.npf_wgts {
+  width: 100%;
+}
+
 .npf_wgts iframe {
   display: block;
+  /* Defensive: the width attribute the loader sets is a presentation hint that
+     any later stylesheet could win over. The frame must always fill the card. */
+  width: 100% !important;
+  height: 470px !important;
+}
+
+/* Tablet: the card is pinned at its 560px cap here, so the frame is 518px wide
+   and the widget renders its shorter 432px layout. 450px keeps the same ~18px
+   of headroom without leaving a blank band under SUBMIT. */
+@media (min-width: 561px) and (max-width: 1024px) {
+  .npf_wgts iframe {
+    height: 450px !important;
+  }
 }
 
 .form-control {
